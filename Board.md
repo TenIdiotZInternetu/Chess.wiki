@@ -14,6 +14,17 @@ Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.O
 | :--- | :--- |
 | [Pieces](Chess.Board.Pieces.md 'Chess.Board.Pieces') | Gets the Board as a 2D array of Pieces |
 
+## Board.Pieces Property
+
+Gets the Board as a 2D array of Pieces
+
+```csharp
+private static Chess.Piece[,] Pieces { get; }
+```
+
+#### Property Value
+[Piece](Chess.Piece.md 'Chess.Piece')[[]](https://docs.microsoft.com/en-us/dotnet/api/System.Array 'System.Array')
+
 | Methods | |
 | :--- | :--- |
 | [GetPiece(int, int)](Chess.Board.GetPiece(int,int).md 'Chess.Board.GetPiece(int, int)') | Returns the piece at the given position on the board |
@@ -29,8 +40,6 @@ Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.O
 | [RemovePiece(int, int)](Chess.Board.RemovePiece(int,int).md 'Chess.Board.RemovePiece(int, int)') | Removes Piece from the given square. |
 | [RemovePiece(Vector2)](Chess.Board.RemovePiece(System.Numerics.Vector2).md 'Chess.Board.RemovePiece(System.Numerics.Vector2)') | Removes Piece from the given square. |
 | [SetDefaultPiecePositions()](Chess.Board.SetDefaultPiecePositions().md 'Chess.Board.SetDefaultPiecePositions()') | Initiates all Pieces and puts them on the board in their starting positions. |
-
-### [Chess](Chess.md 'Chess').[Board](Chess.Board.md 'Chess.Board')
 
 ## Board.GetPiece(int, int) Method
 
@@ -56,8 +65,6 @@ Rank (Row) of the Piece
 #### Returns
 [Piece](Chess.Piece.md 'Chess.Piece')  
 The piece at given position
-
-### [Chess](Chess.md 'Chess').[Board](Chess.Board.md 'Chess.Board')
 
 ## Board.GetPiece(Vector2) Method
 
@@ -78,35 +85,68 @@ Coordinate vector with file and rank of the Piece
 [Piece](Chess.Piece.md 'Chess.Piece')  
 The piece at given position
 
+## Board.IsPieceOppositeColor(Piece, Vector2) Method
 
-### [Chess](Chess.md 'Chess').[Board](Chess.Board.md 'Chess.Board')
-
-## Board.GetPiece(int, int) Method
-
-Returns the piece at the given position on the board
+Checks if the square on the given position is occupied by a Piece of opposite color.
 
 ```csharp
-public static Chess.Piece GetPiece(int x, int y);
+public static bool IsPieceOppositeColor(Chess.Piece attacker, System.Numerics.Vector2 position);
 ```
 #### Parameters
 
-<a name='Chess.Board.GetPiece(int,int).x'></a>
+<a name='Chess.Board.IsPieceOppositeColor(Chess.Piece,System.Numerics.Vector2).attacker'></a>
 
-`x` [System.Int32](https://docs.microsoft.com/en-us/dotnet/api/System.Int32 'System.Int32')
+`attacker` [Piece](Chess.Piece.md 'Chess.Piece')
 
-File (Column) of the Piece
+The Piece of which color should be opposite to the given square
 
-<a name='Chess.Board.GetPiece(int,int).y'></a>
+<a name='Chess.Board.IsPieceOppositeColor(Chess.Piece,System.Numerics.Vector2).position'></a>
 
-`y` [System.Int32](https://docs.microsoft.com/en-us/dotnet/api/System.Int32 'System.Int32')
+`position` [System.Numerics.Vector2](https://docs.microsoft.com/en-us/dotnet/api/System.Numerics.Vector2 'System.Numerics.Vector2')
 
-Rank (Row) of the Piece
+Coordinate vector with file and rank of the square
 
 #### Returns
-[Piece](Chess.Piece.md 'Chess.Piece')  
-The piece at given position
+[System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')  
+True if the Piece at given position is of opposite color to the attacker
 
-### [Chess](Chess.md 'Chess').[Board](Chess.Board.md 'Chess.Board')
+## Board.IsSquareFree(Vector2) Method
+
+Checks if the square on the given position is occupied by any Piece
+
+```csharp
+public static bool IsSquareFree(System.Numerics.Vector2 position);
+```
+#### Parameters
+
+<a name='Chess.Board.IsSquareFree(System.Numerics.Vector2).position'></a>
+
+`position` [System.Numerics.Vector2](https://docs.microsoft.com/en-us/dotnet/api/System.Numerics.Vector2 'System.Numerics.Vector2')
+
+Coordinate vector with file and rank of the square
+
+#### Returns
+[System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')  
+True if the square isn't occupied by any Piece
+
+## Board.IsSquareFree(Vector2) Method
+
+Checks if the square on the given position is occupied by any Piece
+
+```csharp
+public static bool IsSquareFree(System.Numerics.Vector2 position);
+```
+#### Parameters
+
+<a name='Chess.Board.IsSquareFree(System.Numerics.Vector2).position'></a>
+
+`position` [System.Numerics.Vector2](https://docs.microsoft.com/en-us/dotnet/api/System.Numerics.Vector2 'System.Numerics.Vector2')
+
+Coordinate vector with file and rank of the square
+
+#### Returns
+[System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')  
+True if the square isn't occupied by any Piece
 
 ## Board.IsSquareOutOfBounds(int, int) Method
 
@@ -133,18 +173,16 @@ Rank (Row) of the square
 [System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')  
 True if the square doesn't lie on the Board
 
-### [Chess](Chess.md 'Chess').[Board](Chess.Board.md 'Chess.Board')
+## Board.IsSquareOutOfBounds(Vector2) Method
 
-## Board.IsSquareFree(Vector2) Method
-
-Checks if the square on the given position is occupied by any Piece
+Checks if the given coordinates are a valid square within the board.
 
 ```csharp
-public static bool IsSquareFree(System.Numerics.Vector2 position);
+public static bool IsSquareOutOfBounds(System.Numerics.Vector2 position);
 ```
 #### Parameters
 
-<a name='Chess.Board.IsSquareFree(System.Numerics.Vector2).position'></a>
+<a name='Chess.Board.IsSquareOutOfBounds(System.Numerics.Vector2).position'></a>
 
 `position` [System.Numerics.Vector2](https://docs.microsoft.com/en-us/dotnet/api/System.Numerics.Vector2 'System.Numerics.Vector2')
 
@@ -152,31 +190,146 @@ Coordinate vector with file and rank of the square
 
 #### Returns
 [System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')  
-True if the square isn't occupied by any Piece
+True if the square doesn't lie on the Board
 
-### [Chess](Chess.md 'Chess').[Board](Chess.Board.md 'Chess.Board')
+## Board.NormalizeBoard() Method
 
-## Board.IsPieceOppositeColor(Piece, Vector2) Method
-
-Checks if the square on the given position is occupied by a Piece of opposite color.
+Converts board to string representation, where first 8 characters are the eight rank,  
+last 8 characters are the first rank.  
+Each character represents a piece,  
+0 represents empty square
 
 ```csharp
-public static bool IsPieceOppositeColor(Chess.Piece attacker, System.Numerics.Vector2 position);
+public static string NormalizeBoard();
+```
+
+#### Returns
+[System.String](https://docs.microsoft.com/en-us/dotnet/api/System.String 'System.String')  
+The string representation of the Board
+
+## Board.PickPiece(Piece) Method
+
+Draws all legal moves of the Piece at the given position.  
+The Piece is expected to move to one of the drawn squares.
+
+```csharp
+public static Chess.Piece PickPiece(Chess.Piece piece);
 ```
 #### Parameters
 
-<a name='Chess.Board.IsPieceOppositeColor(Chess.Piece,System.Numerics.Vector2).attacker'></a>
+<a name='Chess.Board.PickPiece(Chess.Piece).piece'></a>
 
-`attacker` [Piece](Chess.Piece.md 'Chess.Piece')
+`piece` [Piece](Chess.Piece.md 'Chess.Piece')
 
-The Piece of which color should be opposite to the given square
+The Piece expected to move
 
-<a name='Chess.Board.IsPieceOppositeColor(Chess.Piece,System.Numerics.Vector2).position'></a>
+#### Returns
+[Piece](Chess.Piece.md 'Chess.Piece')  
+Piece at the given position
+
+## Board.PickPiece(Piece) Method
+
+Draws all legal moves of the Piece at the given position.  
+The Piece is expected to move to one of the drawn squares.
+
+```csharp
+public static Chess.Piece PickPiece(Chess.Piece piece);
+```
+#### Parameters
+
+<a name='Chess.Board.PickPiece(Chess.Piece).piece'></a>
+
+`piece` [Piece](Chess.Piece.md 'Chess.Piece')
+
+The Piece expected to move
+
+#### Returns
+[Piece](Chess.Piece.md 'Chess.Piece')  
+Piece at the given position
+
+## Board.PickPiece(int, int) Method
+
+Draws all legal moves of the Piece at the given position.  
+The Piece is expected to move to one of the drawn squares.
+
+```csharp
+public static Chess.Piece PickPiece(int x, int y);
+```
+#### Parameters
+
+<a name='Chess.Board.PickPiece(int,int).x'></a>
+
+`x` [System.Int32](https://docs.microsoft.com/en-us/dotnet/api/System.Int32 'System.Int32')
+
+File (Column) of the Piece
+
+<a name='Chess.Board.PickPiece(int,int).y'></a>
+
+`y` [System.Int32](https://docs.microsoft.com/en-us/dotnet/api/System.Int32 'System.Int32')
+
+Rank (Row) of the Piece
+
+#### Returns
+[Piece](Chess.Piece.md 'Chess.Piece')  
+Piece at the given Position
+
+## Board.PutPiece(Piece) Method
+
+Places Piece on the board with position given by the Position property of the Piece.  
+Piece is removed from its previous position.  
+Any Piece previously occupying the square is removed from the game.
+
+```csharp
+public static void PutPiece(Chess.Piece piece);
+```
+#### Parameters
+
+<a name='Chess.Board.PutPiece(Chess.Piece).piece'></a>
+
+`piece` [Piece](Chess.Piece.md 'Chess.Piece')
+
+Piece to be put on the board
+
+## Board.RemovePiece(int, int) Method
+
+Removes Piece from the given square.
+
+```csharp
+public static void RemovePiece(int x, int y);
+```
+#### Parameters
+
+<a name='Chess.Board.RemovePiece(int,int).x'></a>
+
+`x` [System.Int32](https://docs.microsoft.com/en-us/dotnet/api/System.Int32 'System.Int32')
+
+File (Column) of the Piece
+
+<a name='Chess.Board.RemovePiece(int,int).y'></a>
+
+`y` [System.Int32](https://docs.microsoft.com/en-us/dotnet/api/System.Int32 'System.Int32')
+
+Rank (Row) of the Piece
+
+## Board.RemovePiece(Vector2) Method
+
+Removes Piece from the given square.
+
+```csharp
+public static void RemovePiece(System.Numerics.Vector2 position);
+```
+#### Parameters
+
+<a name='Chess.Board.RemovePiece(System.Numerics.Vector2).position'></a>
 
 `position` [System.Numerics.Vector2](https://docs.microsoft.com/en-us/dotnet/api/System.Numerics.Vector2 'System.Numerics.Vector2')
 
-Coordinate vector with file and rank of the square
+Coordinate vector with file and rank of the Piece
 
-#### Returns
-[System.Boolean](https://docs.microsoft.com/en-us/dotnet/api/System.Boolean 'System.Boolean')  
-True if the Piece at given position is of opposite color to the attacker
+## Board.SetDefaultPiecePositions() Method
+
+Initiates all Pieces and puts them on the board in their starting positions.
+
+```csharp
+public static void SetDefaultPiecePositions();
+```
