@@ -54,14 +54,14 @@ private static (int x,int y) WarningCursor { get; }
 | [AddPadding(string)](Chess.CommentController.AddPadding(string).md 'Chess.CommentController.AddPadding(string)') | Adds whitespaces before text to align it to the center of window |
 | [ResetComments()](Chess.CommentController.ResetComments().md 'Chess.CommentController.ResetComments()') | Clears all lines of comments |
 | [ResetWarning()](Chess.CommentController.ResetWarning().md 'Chess.CommentController.ResetWarning()') | Clears the warning text |
-| [Write50MoveRule()](Chess.CommentController.Write50MoveRule().md 'Chess.CommentController.Write50MoveRule()') | Prints a the reason for end of game |
+| [Write50MoveRule()](Chess.CommentController.Write50MoveRule().md 'Chess.CommentController.Write50MoveRule()') | Prints "Draw by 50 Move Rule!" |
 | [WriteCheck(Player)](Chess.CommentController.WriteCheck(Chess.Player).md 'Chess.CommentController.WriteCheck(Chess.Player)') | Prints "[player] is in check!" |
-| [WriteCheckmate(Player)](Chess.CommentController.WriteCheckmate(Chess.Player).md 'Chess.CommentController.WriteCheckmate(Chess.Player)') | Prints a the reason for end of game |
-| [WriteInsufficientMaterial()](Chess.CommentController.WriteInsufficientMaterial().md 'Chess.CommentController.WriteInsufficientMaterial()') | Prints a the reason for end of game |
+| [WriteCheckmate(Player)](Chess.CommentController.WriteCheckmate(Chess.Player).md 'Chess.CommentController.WriteCheckmate(Chess.Player)') | Prints "Checkmate! [player] wins!" |
+| [WriteInsufficientMaterial()](Chess.CommentController.WriteInsufficientMaterial().md 'Chess.CommentController.WriteInsufficientMaterial()') | Prints "Draw by Insufficient Material" |
 | [WritePlayerOnMove(Player)](Chess.CommentController.WritePlayerOnMove(Chess.Player).md 'Chess.CommentController.WritePlayerOnMove(Chess.Player)') | Prints "[player] to move" |
 | [WritePromotionComment()](Chess.CommentController.WritePromotionComment().md 'Chess.CommentController.WritePromotionComment()') | Prints "Choose piece to promote to (K, Q, R, B)" |
-| [WriteRepetition()](Chess.CommentController.WriteRepetition().md 'Chess.CommentController.WriteRepetition()') | Prints a the reason for end of game |
-| [WriteStalemate()](Chess.CommentController.WriteStalemate().md 'Chess.CommentController.WriteStalemate()') | Prints a the reason for end of game |
+| [WriteRepetition()](Chess.CommentController.WriteRepetition().md 'Chess.CommentController.WriteRepetition()') | Prints "Draw by Insufficient Material" |
+| [WriteStalemate()](Chess.CommentController.WriteStalemate().md 'Chess.CommentController.WriteStalemate()') | Prints "Stalemate! No One Wins!" |
 | [WriteTurnNumber(int)](Chess.CommentController.WriteTurnNumber(int).md 'Chess.CommentController.WriteTurnNumber(int)') | Prints "Move [moveNumber]" |
 | [WriteWarning(string)](Chess.CommentController.WriteWarning(string).md 'Chess.CommentController.WriteWarning(string)') | Prints warning about invalid input |
 
