@@ -1,5 +1,3 @@
-### [Chess](Chess.md 'Chess')
-
 ## Bishop Class
 
 Represents the Bishop Piece type
