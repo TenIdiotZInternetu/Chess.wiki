@@ -2,7 +2,7 @@
 
 ## Rook Class
 
-Represents the Queen Piece type
+Represents the Rook Piece type
 
 ```csharp
 public class Rook : Chess.Piece
